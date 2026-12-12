@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -19,11 +20,13 @@ h1{font-size:32px;margin:30px 0 5px}
 .card small{color:#aab5aa;font-size:10px}
 .card strong{display:block;font-size:25px;margin-top:12px}
 nav{display:flex;gap:8px;overflow:auto;margin:25px 0 15px}
-button{border:0;border-radius:9px;padding:12px;background:#263326;color:white;font-weight:bold;white-space:nowrap}
+button{border:0;border-radius:9px;padding:12px;background:#263326;color:white;font-weight:bold}
 button.active{background:#8bd34f;color:#101510}
-.panel{background:#1a211b;border:1px solid #344034;border-radius:14px;padding:25px 18px;text-align:center}
-.panel h3{margin:8px 0}
-.panel p{color:#9da99d;font-size:12px;line-height:1.5}
+input,select{width:100%;padding:14px;border-radius:9px;border:1px solid #344034;background:#202a20;color:white;margin:7px 0}
+.add{width:100%;background:#8bd34f;color:#101510;margin-top:8px}
+.panel{background:#1a211b;border:1px solid #344034;border-radius:14px;padding:18px}
+.game{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.game button{background:#633333;padding:9px}
 .section{margin-top:30px}
 .section h2{font-size:19px}
 .price{background:#202a20;border-radius:12px;padding:17px;color:#aab5aa;font-size:12px}
@@ -31,6 +34,7 @@ footer{margin-top:40px;border-top:1px solid #344034;padding-top:15px;color:#7582
 </style>
 </head>
 <body>
+
 <header>
 <div style="display:flex;align-items:center;gap:10px">
 <div class="logo">X</div>
@@ -38,75 +42,137 @@ footer{margin-top:40px;border-top:1px solid #344034;padding-top:15px;color:#7582
 </div>
 <span style="font-size:10px;color:#8bd34f">OYUN MERKEZİ</span>
 </header>
+
 <h1>Oyunların,<br><span class="green">tek merkezde.</span></h1>
-<p class="sub">Xbox oyun kütüphaneni ve oyun sürelerini tek ekranda takip et.</p>
+<p class="sub">Xbox oyun kütüphaneni ve oyun sürelerini takip et.</p>
+
 <div class="stats">
-<div class="card"><small>TOPLAM OYNAMA SÜRESİ</small><strong>—</strong></div>
-<div class="card"><small>TOPLAM OYUN</small><strong>—</strong></div>
+<div class="card">
+<small>TOPLAM OYNAMA SÜRESİ</small>
+<strong id="totalHours">0 saat</strong>
 </div>
+<div class="card">
+<small>TOPLAM OYUN</small>
+<strong id="totalGames">0</strong>
+</div>
+</div>
+
+<div class="section">
+<h2>Oyun ekle</h2>
+<div class="panel">
+<input id="gameName" type="text" placeholder="Oyun adı">
+<input id="gameHours" type="number" min="0" step="0.1" placeholder="Oynama süresi (saat)">
+<select id="gameType">
+<option value="installed">Yüklü oyun</option>
+<option value="other">Diğer oyun</option>
+</select>
+<button class="add" onclick="addGame()">Oyunu kütüphaneye ekle</button>
+</div>
+</div>
+
 <nav>
 <button class="active" onclick="showTab('installed',this)">Yüklü oyunlar</button>
 <button onclick="showTab('other',this)">Diğer oyunlar</button>
 </nav>
+
 <div class="panel">
-<div style="font-size:30px;color:#8bd34f">⌕</div>
 <h3 id="heading">Yüklü oyunların</h3>
-<p id="description">Konsolunda yüklü olan oyunlar burada listelenecek.</p>
-</div>
-<div class="section">
-<h2>Xbox mağazası</h2>
-<div class="price">Türkiye mağazası oyun fiyatları bu alanda gösterilecek.</div>
-</div>
-<footer>MY XBOX · KİŞİSEL OYUN KÜTÜPHANEN</footer>
-<script>
-function showTab(type,button){
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-if(type==='installed'){
-document.getElementById('heading').textContent='Yüklü oyunların';
-document.getElementById('description').textContent='Konsolunda yüklü olan oyunlar burada listelenecek.';
-}else{
-document.getElementById('heading').textContent='Diğer oyunların';
-document.getElementById('description').textContent='Xbox hesabında bulunan ancak konsolunda yüklü olmayan oyunlar burada listelenecek.';
-}
-}
-</script>
-<div class="section">
-<h2>Oyun kütüphanem</h2>
-<input id="gameName" type="text" placeholder="Oyun adı"
-style="width:100%;padding:14px;border-radius:9px;margin-bottom:10px">
-<input id="gameHours" type="number" min="0" placeholder="Oynama süresi (saat)"
-style="width:100%;padding:14px;border-radius:9px;margin-bottom:10px">
-<button onclick="addGame()">Oyunu ekle</button>
 <div id="gameList"></div>
+<p id="emptyMessage" class="sub">Henüz oyun eklenmedi.</p>
 </div>
 
+<div class="section">
+<h2>Xbox mağazası</h2>
+<div class="price">Türkiye mağazası oyun fiyatları bu alanda gösterilecek. Şu an canlı fiyat verisi bağlı değil.</div>
+</div>
+
+<footer>MY XBOX · KİŞİSEL OYUN KÜTÜPHANEN</footer>
+
 <script>
-let games = JSON.parse(localStorage.getItem('myXboxGames') || '[]');
+let games=JSON.parse(localStorage.getItem('myXboxGames')||'[]');
+let currentTab='installed';
+
+function saveGames(){
+localStorage.setItem('myXboxGames',JSON.stringify(games));
+}
+
+function updateStats(){
+document.getElementById('totalGames').textContent=games.length;
+let total=games.reduce((sum,game)=>sum+Number(game.hours),0);
+document.getElementById('totalHours').textContent=total+' saat';
+}
 
 function renderGames(){
 const list=document.getElementById('gameList');
+const empty=document.getElementById('emptyMessage');
 list.innerHTML='';
-games.forEach((game,index)=>{
-const item=document.createElement('div');
-item.className='card';
-item.style.marginTop='10px';
-item.textContent=game.name+' — '+game.hours+' saat';
+
+let filtered=games.filter(game=>game.type===currentTab);
+empty.style.display=filtered.length?'none':'block';
+
+filtered.forEach(game=>{
+let item=document.createElement('div');
+item.className='card game';
+
+let info=document.createElement('div');
+info.innerHTML='<strong></strong><small></small>';
+info.querySelector('strong').textContent=game.name;
+info.querySelector('small').textContent=game.hours+' saat';
+
+let remove=document.createElement('button');
+remove.textContent='Sil';
+remove.onclick=()=>deleteGame(game.id);
+
+item.appendChild(info);
+item.appendChild(remove);
 list.appendChild(item);
 });
+
+updateStats();
 }
 
 function addGame(){
-const name=document.getElementById('gameName').value.trim();
-const hours=Number(document.getElementById('gameHours').value);
-if(!name || hours<0 || document.getElementById('gameHours').value==='') return;
-games.push({name,hours});
-localStorage.setItem('myXboxGames',JSON.stringify(games));
+let name=document.getElementById('gameName').value.trim();
+let hours=document.getElementById('gameHours').value;
+let type=document.getElementById('gameType').value;
+
+if(!name||hours===''||Number(hours)<0){
+alert('Oyun adını ve oynama süresini gir.');
+return;
+}
+
+games.push({
+id:Date.now(),
+name:name,
+hours:Number(hours),
+type:type
+});
+
+saveGames();
 document.getElementById('gameName').value='';
 document.getElementById('gameHours').value='';
 renderGames();
 }
+
+function deleteGame(id){
+games=games.filter(game=>game.id!==id);
+saveGames();
+renderGames();
+}
+
+function showTab(type,button){
+currentTab=type;
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+
+document.getElementById('heading').textContent=
+type==='installed'?'Yüklü oyunların':'Diğer oyunların';
+
+renderGames();
+}
+
 renderGames();
 </script>
+
 </body>
 </html>
