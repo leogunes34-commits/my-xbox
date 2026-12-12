@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101510">
+<title>My Xbox</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101510;color:#fff;font-family:Arial,sans-serif;padding:24px 18px}
+header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #344034;padding-bottom:20px}
+.logo{border:2px solid #8bd34f;color:#8bd34f;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-weight:bold}
+h1{font-size:27px;margin:30px 0 8px}
+.green{color:#8bd34f}
+p{color:#aab5aa;line-height:1.5}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
+.card{background:#202a20;padding:17px;border-radius:14px;border:1px solid #344034}
+.card small{color:#aab5aa}
+.card strong{display:block;font-size:25px;margin-top:12px}
+nav{display:flex;gap:10px;margin:25px 0 15px}
+button{border:0;border-radius:9px;padding:12px;background:#263326;color:#fff;font-weight:bold}
+button.active{background:#8bd34f;color:#101510}
+.panel{background:#1a211b;border:1px solid #344034;border-radius:14px;padding:25px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="logo">X</div><b>MY XBOX</b></header>
+<h1>Oyunların,<br><span class="green">tek merkezde.</span></h1>
+<p>Xbox oyun kütüphanen ve oyun istatistiklerin.</p>
+<div class="cards">
+<div class="card"><small>TOPLAM OYNAMA</small><strong>—</strong></div>
+<div class="card"><small>OYUN SAYISI</small><strong>—</strong></div>
+</div>
+<nav>
+<button class="active" onclick="showTab('installed',this)">Yüklü oyunlar</button>
+<button onclick="showTab('other',this)">Diğer oyunlar</button>
+</nav>
+<div class="panel">
+<h3 id="heading">Yüklü oyunların</h3>
+<p id="description">Xbox hesabı bağlandığında oyunların burada listelenecek.</p>
+</div>
+<script>
+function showTab(type,button){
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.getElementById('heading').textContent=type==='installed'?'Yüklü oyunların':'Diğer oyunların';
+document.getElementById('description').textContent=type==='installed'?'Konsolunda yüklü oyunlar burada listelenecek.':'Hesabında bulunan, konsolunda yüklü olmayan oyunlar burada listelenecek.';
+}
+</script>
+</body>
+</html>
