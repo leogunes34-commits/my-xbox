@@ -8,44 +8,67 @@
 <title>My Xbox</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101510;color:#fff;font-family:Arial,sans-serif;padding:24px 18px}
-header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #344034;padding-bottom:20px}
-.logo{border:2px solid #8bd34f;color:#8bd34f;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-weight:bold}
-h1{font-size:27px;margin:30px 0 8px}
+body{margin:0;background:#101510;color:white;font-family:Arial,sans-serif;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #344034;padding-bottom:18px}
+.logo{color:#8bd34f;border:2px solid #8bd34f;border-radius:50%;padding:10px;font-weight:bold}
+h1{font-size:32px;margin:30px 0 5px}
 .green{color:#8bd34f}
-p{color:#aab5aa;line-height:1.5}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
-.card{background:#202a20;padding:17px;border-radius:14px;border:1px solid #344034}
-.card small{color:#aab5aa}
+.sub{color:#9da99d;font-size:13px;line-height:1.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
+.card{background:#202a20;border:1px solid #344034;border-radius:13px;padding:16px}
+.card small{color:#aab5aa;font-size:10px}
 .card strong{display:block;font-size:25px;margin-top:12px}
-nav{display:flex;gap:10px;margin:25px 0 15px}
-button{border:0;border-radius:9px;padding:12px;background:#263326;color:#fff;font-weight:bold}
+nav{display:flex;gap:8px;overflow:auto;margin:25px 0 15px}
+button{border:0;border-radius:9px;padding:12px;background:#263326;color:white;font-weight:bold;white-space:nowrap}
 button.active{background:#8bd34f;color:#101510}
-.panel{background:#1a211b;border:1px solid #344034;border-radius:14px;padding:25px;text-align:center}
+.panel{background:#1a211b;border:1px solid #344034;border-radius:14px;padding:25px 18px;text-align:center}
+.panel h3{margin:8px 0}
+.panel p{color:#9da99d;font-size:12px;line-height:1.5}
+.section{margin-top:30px}
+.section h2{font-size:19px}
+.price{background:#202a20;border-radius:12px;padding:17px;color:#aab5aa;font-size:12px}
+footer{margin-top:40px;border-top:1px solid #344034;padding-top:15px;color:#758275;font-size:10px}
 </style>
 </head>
 <body>
-<header><div class="logo">X</div><b>MY XBOX</b></header>
+<header>
+<div style="display:flex;align-items:center;gap:10px">
+<div class="logo">X</div>
+<strong>MY XBOX</strong>
+</div>
+<span style="font-size:10px;color:#8bd34f">OYUN MERKEZİ</span>
+</header>
 <h1>Oyunların,<br><span class="green">tek merkezde.</span></h1>
-<p>Xbox oyun kütüphanen ve oyun istatistiklerin.</p>
-<div class="cards">
-<div class="card"><small>TOPLAM OYNAMA</small><strong>—</strong></div>
-<div class="card"><small>OYUN SAYISI</small><strong>—</strong></div>
+<p class="sub">Xbox oyun kütüphaneni ve oyun sürelerini tek ekranda takip et.</p>
+<div class="stats">
+<div class="card"><small>TOPLAM OYNAMA SÜRESİ</small><strong>—</strong></div>
+<div class="card"><small>TOPLAM OYUN</small><strong>—</strong></div>
 </div>
 <nav>
 <button class="active" onclick="showTab('installed',this)">Yüklü oyunlar</button>
 <button onclick="showTab('other',this)">Diğer oyunlar</button>
 </nav>
 <div class="panel">
+<div style="font-size:30px;color:#8bd34f">⌕</div>
 <h3 id="heading">Yüklü oyunların</h3>
-<p id="description">Xbox hesabı bağlandığında oyunların burada listelenecek.</p>
+<p id="description">Konsolunda yüklü olan oyunlar burada listelenecek.</p>
 </div>
+<div class="section">
+<h2>Xbox mağazası</h2>
+<div class="price">Türkiye mağazası oyun fiyatları bu alanda gösterilecek.</div>
+</div>
+<footer>MY XBOX · KİŞİSEL OYUN KÜTÜPHANEN</footer>
 <script>
 function showTab(type,button){
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 button.classList.add('active');
-document.getElementById('heading').textContent=type==='installed'?'Yüklü oyunların':'Diğer oyunların';
-document.getElementById('description').textContent=type==='installed'?'Konsolunda yüklü oyunlar burada listelenecek.':'Hesabında bulunan, konsolunda yüklü olmayan oyunlar burada listelenecek.';
+if(type==='installed'){
+document.getElementById('heading').textContent='Yüklü oyunların';
+document.getElementById('description').textContent='Konsolunda yüklü olan oyunlar burada listelenecek.';
+}else{
+document.getElementById('heading').textContent='Diğer oyunların';
+document.getElementById('description').textContent='Xbox hesabında bulunan ancak konsolunda yüklü olmayan oyunlar burada listelenecek.';
+}
 }
 </script>
 </body>
