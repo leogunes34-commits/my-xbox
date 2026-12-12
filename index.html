@@ -71,5 +71,42 @@ document.getElementById('description').textContent='Xbox hesabında bulunan anca
 }
 }
 </script>
+<div class="section">
+<h2>Oyun kütüphanem</h2>
+<input id="gameName" type="text" placeholder="Oyun adı"
+style="width:100%;padding:14px;border-radius:9px;margin-bottom:10px">
+<input id="gameHours" type="number" min="0" placeholder="Oynama süresi (saat)"
+style="width:100%;padding:14px;border-radius:9px;margin-bottom:10px">
+<button onclick="addGame()">Oyunu ekle</button>
+<div id="gameList"></div>
+</div>
+
+<script>
+let games = JSON.parse(localStorage.getItem('myXboxGames') || '[]');
+
+function renderGames(){
+const list=document.getElementById('gameList');
+list.innerHTML='';
+games.forEach((game,index)=>{
+const item=document.createElement('div');
+item.className='card';
+item.style.marginTop='10px';
+item.textContent=game.name+' — '+game.hours+' saat';
+list.appendChild(item);
+});
+}
+
+function addGame(){
+const name=document.getElementById('gameName').value.trim();
+const hours=Number(document.getElementById('gameHours').value);
+if(!name || hours<0 || document.getElementById('gameHours').value==='') return;
+games.push({name,hours});
+localStorage.setItem('myXboxGames',JSON.stringify(games));
+document.getElementById('gameName').value='';
+document.getElementById('gameHours').value='';
+renderGames();
+}
+renderGames();
+</script>
 </body>
 </html>
